@@ -1,0 +1,29 @@
+{
+  "default_set": "set1",
+  "sets": {
+    "set1": {
+      "label": "Oakridge MOB - HVAC RTU Package (Div 23)",
+      "bids": [
+        "data/bid_apex.txt",
+        "data/bid_summit.txt",
+        "data/bid_crestline.txt"
+      ],
+      "spec": "data/spec_237413.txt",
+      "submittal": "data/submittal_apex.txt",
+      "schedule": "data/schedule.csv",
+      "po": "data/po_draft.txt"
+    },
+    "set2": {
+      "label": "Harborview Data Annex - Standby Generator (Div 26)",
+      "bids": [
+        "data/set2/bid_voltaic.txt",
+        "data/set2/bid_ironclad.txt",
+        "data/set2/bid_meridian.txt"
+      ],
+      "spec": "data/set2/spec_263213.txt",
+      "submittal": "data/set2/submittal_voltaic.txt",
+      "schedule": "data/set2/schedule.csv",
+      "po": "data/set2/po_draft.txt"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+CSI SECTION 26 32 13 - ENGINE GENERATORS
+PROJECT: Harborview Data Annex
+
+PART 2 - PRODUCTS
+2.1 RATING & EMISSIONS
+A. Generator shall be rated 500 kW continuous standby at 480V/277V, 3-phase, 60 Hz.
+B. Engine shall meet EPA Tier 4 Final emissions standards with factory aftertreatment.
+
+2.2 FUEL & ENCLOSURE
+A. Provide UL 142 sub-base double-wall fuel tank sized for minimum 48 hours at 100% load.
+B. Weatherproof sound-attenuated NEMA 3R enclosure rated max 72 dBA at 7 meters.
+
+2.3 TESTING & ACCESSORIES
+A. Contractor/vendor shall perform a 4-hour onsite resistive load bank test per NFPA 110.
+B. Provide remote NFPA 110 alarm annunciator panel for security desk mounting.

@@ -1,0 +1,19 @@
+VENDOR BID: Summit Air Systems
+QUOTE REF: SAS-1094-B
+PROJECT: Oakridge Medical Office Building - HVAC RTU Package (Div 23)
+DATE: 2026-11-11
+
+1. SCOPE & PRICING
+Supply and deliver (2) 25-ton packaged rooftop units (Model: SAS-PAC-25T).
+Base Bid Lump Sum: $156,000.00
+Estimated Lead Time: 8 to 10 weeks ARO.
+
+2. INCLUDED ITEMS
+- Crane rigging and roof curb structural adapter included.
+- BMS BACnet MS/TP and IP communication card factory-installed.
+- Hail guards and MERV 13 filter rack included.
+
+3. CLARIFICATIONS & EXCLUSIONS
+- Excludes factory witness testing and weekend overtime labor for tie-in.
+- Freight FOB jobsite, offloading by Summit Air Systems.
+- Payment terms: Net 30 from delivery.

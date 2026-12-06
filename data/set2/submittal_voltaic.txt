@@ -1,0 +1,10 @@
+SUBMITTAL PACKAGE: 26 32 13 - 01
+SUBMITTED BY: Voltaic Power Solutions
+EQUIPMENT: Model VPS-DG-500 (500 kW Diesel Generator)
+
+1. RATING: 500 kW standby at 480V/277V, 3-phase, 60 Hz.
+2. EMISSIONS: EPA Tier 2 emergency standby rating only (Tier 4 Final aftertreatment not provided).
+3. FUEL TANK: UL 142 sub-base double-wall tank, 48-hour capacity at 100% load.
+4. ENCLOSURE: NEMA 3R sound-attenuated enclosure, 71 dBA at 7 meters.
+5. TESTING: Factory 2-hour test only; onsite 4-hour load bank test excluded from submittal.
+6. ANNUNCIATOR: Remote NFPA 110 alarm annunciator panel included.

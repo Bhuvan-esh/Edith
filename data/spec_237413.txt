@@ -1,0 +1,17 @@
+CSI SECTION 23 74 13 - PACKAGED OUTDOOR CENTRAL-STATION AIR-HANDLING UNITS
+PROJECT: Oakridge Medical Office Building
+
+PART 2 - PRODUCTS
+2.1 FILTRATION
+A. Units shall be equipped with 2-inch MERV 13 pleated filters in a factory-fabricated filter rack.
+
+2.2 CONTROLS & INTERFACE
+A. Units shall include a factory-installed DDC controller with native BACnet MS/TP and BACnet/IP communication interface.
+
+2.3 FAN & ELECTRICAL
+A. Supply fan shall be direct-drive plenum type with Electronically Commutated Motor (ECM).
+B. Provide factory-mounted non-fused electrical disconnect switch.
+
+2.4 PROTECTION & WARRANTY
+A. Condenser coils shall be protected by factory-installed louvered hail guards.
+B. Compressors shall carry a minimum 5-year parts warranty from date of startup.

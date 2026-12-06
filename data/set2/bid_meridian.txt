@@ -1,0 +1,16 @@
+VENDOR BID: Meridian Electrical Co
+QUOTE REF: MEC-2026-17
+PROJECT: Harborview Data Annex - Standby Generator Package (Div 26)
+DATE: 2026-11-17
+
+1. SCOPE & PRICING
+Supply (1) 500 kW Diesel Standby Generator (Model: MER-GEN-500).
+Base Bid Lump Sum: $196,200.00
+Estimated Lead Time: 12 to 14 weeks ARO.
+
+2. INCLUDED ITEMS
+- NEMA 3R enclosure, 800A ATS, and 4-hour onsite load bank testing.
+
+3. CLARIFICATIONS & EXCLUSIONS
+- Excludes cold-weather block heater and remote annunciator panel.
+- Payment terms: 20% deposit, 80% on delivery.

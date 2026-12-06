@@ -1,0 +1,9 @@
+DRAFT PURCHASE ORDER: PO-2026-0412
+PROJECT: Oakridge Medical Office Building
+VENDOR: Apex Mechanical Corp
+EQUIPMENT: (2) 25-ton Packaged RTUs (Model AM-RTU-250E)
+TOTAL PO AMOUNT: $148,500.00
+TARGET DELIVERY WINDOW: 2027-02-22 to 2027-03-08 (10 to 12 weeks ARO from 2026-12-14)
+INCOTERMS: FOB Factory (Freight and crane offloading not included)
+PAYMENT TERMS: 30% deposit ($44,550.00) on PO execution
+STATUS: DRAFT - AWAITING HUMAN APPROVAL BEFORE ISSUANCE

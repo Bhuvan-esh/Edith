@@ -1,0 +1,19 @@
+VENDOR BID: Apex Mechanical Corp
+QUOTE REF: AM-2026-8841
+PROJECT: Oakridge Medical Office Building - HVAC RTU Package (Div 23)
+DATE: 2026-11-10
+
+1. SCOPE & PRICING
+Supply and deliver (2) 25-ton packaged rooftop air-handling units (Model: AM-RTU-250E).
+Base Bid Lump Sum: $148,500.00
+Estimated Lead Time: 10 to 12 weeks ARO (after receipt of approved submittals).
+
+2. INCLUDED ITEMS
+- Factory-mounted non-fused disconnect switch.
+- ECM direct-drive supply fan assembly.
+- 5-year limited compressor warranty.
+
+3. CLARIFICATIONS & EXCLUSIONS
+- Pricing is valid for 30 calendar days.
+- Excludes crane rigging, roof curb structural reinforcement, and BMS BACnet integration.
+- Payment terms: 30% deposit upon PO issuance, 60% upon delivery, 10% upon startup.

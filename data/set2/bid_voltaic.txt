@@ -1,0 +1,17 @@
+VENDOR BID: Voltaic Power Solutions
+QUOTE REF: VPS-2026-441
+PROJECT: Harborview Data Annex - Standby Generator Package (Div 26)
+DATE: 2026-11-15
+
+1. SCOPE & PRICING
+Supply (1) 500 kW Diesel Standby Generator (Model: VPS-DG-500) with NEMA 3R sound-attenuated enclosure.
+Base Bid Lump Sum: $189,000.00
+Estimated Lead Time: 14 to 16 weeks ARO.
+
+2. INCLUDED ITEMS
+- Sub-base 48-hour UL 142 double-wall fuel tank.
+- Automatic Transfer Switch (800A, 480V, 3-pole).
+
+3. CLARIFICATIONS & EXCLUSIONS
+- Excludes initial diesel fuel fill, load bank testing on site, and exhaust stack extensions.
+- Payment terms: 25% deposit, 75% prior to shipment.

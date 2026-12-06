@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F4" />
+  <title>EDITH</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <h1 class="wordmark">EDITH</h1>
+      <span class="subtitle">Trusted Procurement Handoffs</span>
+    </header>
+
+    <div id="offline-banner" class="offline-banner hidden">
+      You appear offline. Reconnect to run or refresh jobs.
+    </div>
+
+    <div id="error-banner" class="card hidden" style="border-color: var(--bad);">
+      <div style="color: var(--bad); font-weight: 600;" id="error-text"></div>
+      <button id="retry-btn" class="btn btn-secondary" style="margin-top: 10px; width: 100%;">Retry</button>
+    </div>
+
+    <!-- TAB 1: JOB -->
+    <section id="tab-job">
+      <div class="card">
+        <label for="goal-input" style="font-weight: 600; display: block; margin-bottom: 6px;">Procurement Goal</label>
+        <textarea id="goal-input" placeholder="Describe the procurement goal in plain English..."></textarea>
+        <div class="chips">
+          <button type="button" class="chip" data-goal="Level the 3 HVAC RTU vendor bids, check submittal compliance against CSI 23 74 13, assess delivery risk against schedule, and prepare the PO for approval.">
+            Oakridge HVAC RTU: level bids, check spec compliance, assess delivery risk &amp; approve PO
+          </button>
+          <button type="button" class="chip" data-goal="For Harborview standby generator (set2), level the 3 bids, check submittal compliance against CSI 26 32 13, assess delivery risk, and prepare PO for approval.">
+            Harborview Generator (Set 2): level bids, check compliance, delivery risk &amp; approve PO
+          </button>
+        </div>
+        <button id="run-btn" class="btn btn-primary">Run EDITH</button>
+      </div>
+
+      <div id="job-empty" class="card" style="color: var(--muted);">
+        No active job yet. Pick an example goal or enter your own and tap <strong>Run EDITH</strong>.
+      </div>
+
+      <div id="job-loading" class="hidden">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+
+      <div id="job-view" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h2 class="section-title">Execution Plan</h2>
+          <span id="job-status-badge" class="badge">planning</span>
+        </div>
+        <div id="stepper" class="stepper"></div>
+
+        <div id="result-section" class="hidden">
+          <h2 class="section-title">Result Summary</h2>
+          <div id="result-card" class="card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LOG -->
+    <section id="tab-log" class="hidden">
+      <h2 class="section-title">Action Log</h2>
+      <div id="log-empty" class="card" style="color: var(--muted);">Run a job to view chronological actions.</div>
+      <div id="log-list" class="card hidden"></div>
+    </section>
+
+    <!-- TAB 3: RUN INFO -->
+    <section id="tab-info" class="hidden">
+      <h2 class="section-title">Run Info</h2>
+      <div id="info-empty" class="card" style="color: var(--muted);">Run a job to inspect model, timing, and cost.</div>
+      <div id="info-card" class="card hidden"></div>
+    </section>
+  </div>
+
+  <!-- APPROVAL BOTTOM SHEET -->
+  <div id="approval-backdrop" class="sheet-backdrop hidden">
+    <div class="sheet">
+      <span id="sheet-badge" class="badge badge-warn">Human Decision Required</span>
+      <h2 class="section-title" id="sheet-title" style="margin-top: 8px;">Approve Action</h2>
+      <p id="sheet-desc" style="margin: 6px 0 0; color: var(--muted);"></p>
+      <div class="sheet-actions">
+        <button id="reject-btn" class="btn btn-danger">Reject</button>
+        <button id="approve-btn" class="btn btn-primary">Approve</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="tab-btn active" data-tab="job">Job</button>
+    <button class="tab-btn" data-tab="log">Log</button>
+    <button class="tab-btn" data-tab="info">Run info</button>
+  </nav>
+
+  <script src="/app.js"></script>
+</body>
+</html>

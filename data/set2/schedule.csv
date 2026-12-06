@@ -1,0 +1,5 @@
+task_id,task_name,planned_start,planned_finish,need_by_date,critical_path,notes
+E-201,Generator Submittal Approval,2026-12-08,2026-12-15,2026-12-15,true,Electrical EOR approval
+E-202,Concrete Pad Pour,2027-01-18,2027-01-29,2027-02-01,true,28-day cure not required before set but 7-day min
+E-203,Generator Delivery & Set,2027-03-01,2027-03-03,2027-03-03,true,11 weeks from 2026-12-15 submittal approval
+E-204,NFPA 110 Commissioning,2027-03-15,2027-03-22,2027-03-22,true,Required for utility parallel tie-in

@@ -1,0 +1,10 @@
+SUBMITTAL PACKAGE: 23 74 13 - 01
+SUBMITTED BY: Apex Mechanical Corp
+EQUIPMENT: Model AM-RTU-250E (25-Ton Packaged Rooftop Unit)
+
+1. FILTRATION: Provided with 2-inch MERV 13 pleated filters in factory rack.
+2. CONTROLS: Provided with factory-installed DDC controller supporting Modbus RTU interface only; BACnet MS/TP and BACnet/IP gateway not included.
+3. FAN: Direct-drive plenum supply fan with Electronically Commutated Motor (ECM).
+4. ELECTRICAL: Factory-mounted non-fused electrical disconnect switch included.
+5. COIL PROTECTION: Condenser coil hail guards omitted from base submittal (available as field-installed option).
+6. WARRANTY: 5-year limited compressor parts warranty from startup.

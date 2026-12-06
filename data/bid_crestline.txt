@@ -1,0 +1,17 @@
+VENDOR BID: Crestline HVAC & Controls
+QUOTE REF: CHC-2026-312
+PROJECT: Oakridge Medical Office Building - HVAC RTU Package (Div 23)
+DATE: 2026-11-12
+
+1. SCOPE & PRICING
+Supply, rig, and start up (2) 25-ton packaged rooftop units (Model: CL-25-PRO).
+Base Bid Lump Sum: $162,400.00
+Estimated Lead Time: 7 to 9 weeks ARO.
+
+2. INCLUDED ITEMS
+- Crane rigging, BMS BACnet integration, and factory witness testing included.
+- MERV 13 filtration, hail guards, and 5-year compressor warranty included.
+
+3. CLARIFICATIONS & EXCLUSIONS
+- Excludes seismic restraint engineering stamp and temporary heating during cutover.
+- Payment terms: 20% deposit, 70% on delivery, 10% on commissioning.
