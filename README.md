@@ -2,7 +2,62 @@
 
 Mobile-first procurement conductor built for the **Kaya AI Grand Challenge Round 1 (Track 01, Challenge 1.2 — The Conductor)**.
 
-EDITH takes a construction procurement goal in plain English, plans execution steps, calls specialist MCP servers over stdio, deterministically verifies every quoted source, cross-checks overlapping facts across specialists, persists resumable state, and pauses for explicit human approval before any irreversible action.
+EDITH takes a construction procurement goal in plain English, plans execution steps, calls isolated specialist MCP servers over stdio, deterministically verifies every quoted source against raw documents, cross-checks overlapping facts across specialists, persists resumable state after every step, and pauses for explicit human approval before any irreversible action.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TD
+    UI["Mobile PWA (390px, web/)"] -->|POST /jobs, GET /jobs/id| API["FastAPI Server (api.py)"]
+    API -->|Background Task| COND["Conductor (edith/conductor.py)"]
+
+    COND -->|1. Plan Steps| LLM["Gemini Structured Client (edith/llm.py)"]
+    COND -->|2. Stdio MCP Client| S1["bid_leveling.py (FastMCP)"]
+    COND -->|2. Stdio MCP Client| S2["spec_compliance.py (FastMCP)"]
+    COND -->|2. Stdio MCP Client| S3["delivery_risk.py (FastMCP)"]
+
+    S1 & S2 & S3 -->|Structured JSON| VER["Quote & Envelope Verifier (edith/envelope.py)"]
+    VER -->|Verified Envelope| COND
+
+    COND -->|3. Cross-Check Facts| CC["Disagreement Detector (B4)"]
+    CC -->|Mismatch or conf < 0.75| PAUSE["Pause: needs_human / awaiting_approval"]
+    PAUSE -->|Bottom Sheet| UI
+    UI -->|POST /approve or /reject| API
+
+    COND <-->|Persist & Resume| STORE[("runs/<job_id>/state.json & action_log.jsonl")]
+```
+
+---
+
+## How the Flow Works
+
+1. **Goal Intake & Planning (`POST /jobs`)**
+   - The user submits a plain-English procurement goal from the mobile PWA (`web/index.html`) or selects a preset chip.
+   - `api.py` creates `runs/<job_id>/state.json`, logs `job_created` to `action_log.jsonl`, and starts `run_job(job_id)` asynchronously.
+   - The conductor uses Gemini structured output (`edith/llm.py`) to build an ordered step plan across the available MCP specialists and appends an irreversible `human_approval` step whenever PO issuance/award is involved.
+
+2. **Isolated Specialist Execution over MCP (`stdio`)**
+   - For each pending step, the conductor spawns the corresponding FastMCP server (`specialists/bid_leveling.py`, `specialists/spec_compliance.py`, or `specialists/delivery_risk.py`) over stdio using `fastmcp.Client`.
+   - Each specialist runs independently, calls Gemini with strict no-fabrication rules and structured schemas, and returns an `Envelope` (`result`, `sources[]`, `confidence`, `needs_human`, `notes`).
+
+3. **Deterministic Quote Verification (`edith/envelope.py`)**
+   - Before any specialist output is accepted, `verify_envelope_items()` checks every `source.quote` as an exact substring of the referenced raw input document (`data/` or `data/set2/`).
+   - Findings without a verified verbatim quote are dropped, confidence is lowered proportionally, and `needs_human` is forced to `true` if `confidence < 0.75` or any finding was dropped.
+
+4. **Cross-Specialist Fact Checking (B4)**
+   - After each specialist returns, `_run_cross_checks()` compares overlapping facts across completed steps—such as recommended vendor vs. draft PO vendor, submittal vendor vs. recommended vendor, and open spec deviations vs. draft POs.
+   - Any disagreement is recorded in `state.cross_checks`, logged, and pauses the run (`status = "needs_human"`) so disagreements are never passed downstream silently.
+
+5. **Non-Blocking Human Approval Gate**
+   - Irreversible actions (`human_approval`, PO issuance) never auto-execute. The conductor sets `status = "awaiting_approval"`, persists `state.json`, and exits cleanly.
+   - The mobile PWA opens a bottom sheet showing the exact action summary (or cross-check/review reason). Tapping **Approve** or **Reject** calls `POST /jobs/{id}/approve` or `/reject`, which records the decision and resumes `run_job`.
+
+6. **Crash-Safe Persistence & Resume**
+   - Every step transition and specialist call is persisted to `state.json` and appended to `action_log.jsonl`.
+   - On restart (`POST /jobs/{id}/resume`), completed or approved steps are skipped (`step_skipped_resume`), guaranteeing no duplicate specialist executions.
+   - Once all steps finish, `_build_final_summary()` assembles recommendations, delivery risks, and compliance gaps, with every line linked back to its verified source quotes.
 
 ---
 
@@ -35,7 +90,7 @@ python scripts/restart_test.py
 
 ---
 
-## Architecture & Files
+## Project Structure
 
 - `edith/envelope.py` — `Envelope` and `Source` schemas plus deterministic `verify_quote` / `verify_envelope_items` substring verification.
 - `edith/llm.py` — `google-genai` structured-output client with retry cap (max 3 retries/call), per-job call cap (max 12 LLM calls/job), and token/cost tracking.
